@@ -8,6 +8,8 @@ on:
 jobs:
   retrain:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
     - name: Checkout code
@@ -16,7 +18,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v4
       with:
-        python-version: 3.9
+        python-version: '3.12'
 
     - name: Install dependencies
       run: pip install -r Labs/Github_Labs/Lab2/requirements.txt
@@ -35,6 +37,8 @@ jobs:
       run: chmod +x Labs/Github_Labs/Lab2/src/train_model.py
 
     - name: Retrain Model
+      env:
+        MLFLOW_ALLOW_FILE_STORE: 'true'
       run: |
         python Labs/Github_Labs/Lab2/src/train_model.py --timestamp "$timestamp"
 
