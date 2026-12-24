@@ -1,12 +1,3 @@
----
-name: PULL_REQUEST_TEMPLATE
-about: This is the template for pull request.
-title: ''
-labels: pull request
-assignees: raminmohammadi
-
----
-
 <!--- Provide a general summary of your changes in the Title above -->
 
 ## Description
